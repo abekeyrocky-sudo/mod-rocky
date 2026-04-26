@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModRocky - Safe Place For Smart Android Apps</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Overlay (ব্যাকগ্রাউন্ড কালো করার জন্য) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Menu (স্লাইড করে বের হবে) -->
+    <div class="sidebar" id="sidebarMenu">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-xmark close-icon" id="closeSidebar"></i>
+        </div>
+        
+        <p class="sidebar-label">SEARCH</p>
+        <div class="sidebar-search">
+            <input type="text" placeholder="I want to find...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <!-- 6 Categories -->
+        <div class="sidebar-categories">
+            <div class="side-cat-btn" style="background: #ffb142;"><i class="fa-solid fa-camera"></i> Photography</div>
+            <div class="side-cat-btn" style="background: #8c7ae6;"><i class="fa-solid fa-wand-magic-sparkles"></i> Style</div>
+            <div class="side-cat-btn" style="background: #2780e3;"><i class="fa-solid fa-video"></i> Video Editor</div>
+            <div class="side-cat-btn" style="background: #ff5252;"><i class="fa-solid fa-clapperboard"></i> Movie & Sports</div>
+            <div class="side-cat-btn" style="background: #ff0000;"><i class="fa-solid fa-star"></i> TOP 100</div>
+            <div class="side-cat-btn" style="background: #2ecc71;"><i class="fa-solid fa-square"></i> Post</div>
+        </div>
+
+        <!-- Bottom Links -->
+        <div class="sidebar-links">
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">DMCA</a>
+            <a href="#">Copyright Holder</a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <i class="fa-solid fa-bars menu-icon" id="openMenu"></i>
+        <div class="logo">
+            <i class="fa-brands fa-android"></i> ModRocky
+        </div>
+        <i class="fa-solid fa-moon dark-mode-toggle" id="themeToggle"></i>
+    </nav>
+
+    <!-- Hero / Search Section -->
+    <header class="hero-section">
+        <h1>Safe Place For <br> <span>Smart Android Apps</span></h1>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search Anyapp...">
+            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+
+    <!-- Popular Apps Area (Firebase থেকে ডাটা আসবে এখানে) -->
+    <main class="popular-apps">
+        <div class="section-header">
+            <h2><i class="fa-solid fa-fire" style="color: #2ed573;"></i> Recommend</h2>
+        </div>
+        
+        <!-- App Grid -->
+        <div class="app-grid" id="appGrid">
+            <!-- Loading text -->
+            <p style="text-align: center; width: 100%;">Loading apps...</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="back-to-top" onclick="window.scrollTo(0,0)"><i class="fa-solid fa-chevron-up"></i></div>
+        <p>ModRocky - © 2024 All rights reserved</p>
+        <p>Developer by ModRocky Team</p>
+        <div class="social-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-telegram"></i>
+        </div>
+    </footer>
+
+    <!-- Firebase SDKs (Version 8) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <!-- Your Custom Scripts -->
+    <script src="firebase-config.js"></script> <!-- নতুন ফাইলটি এখানে যোগ হলো -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ModRocky Admin Panel</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7fa; padding: 20px; }
+        .admin-box { background: #fff; padding: 30px; border-radius: 10px; max-width: 500px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #2ed573; color: #fff; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-box">
+        <h2>Upload New Mod App</h2>
+        <form id="uploadForm">
+            <input type="text" id="appName" placeholder="App Name (e.g. CapCut Pro)" required>
+            <select id="appCategory">
+                <option value="Video Editor">Video Editor</option>
+                <option value="Photography">Photography</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Social">Social</option>
+            </select>
+            <input type="text" id="appVersion" placeholder="Version (e.g. v10.5 | 4.4 and up)" required>
+            <input type="url" id="iconUrl" placeholder="Icon Image URL (Link)" required>
+            <input type="url" id="downloadLink" placeholder="MediaFire/Drive Download Link" required>
+            
+            <button type="submit">Upload to Database</button>
+        </form>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // ফর্ম সাবমিট করার ফাংশন
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // ডাটাগুলো ইনপুট ফিল্ড থেকে নেওয়া
+            const appData = {
+                name: document.getElementById('appName').value,
+                category: document.getElementById('appCategory').value,
+                version: document.getElementById('appVersion').value,
+                icon: document.getElementById('iconUrl').value,
+                download_link: document.getElementById('downloadLink').value,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp() // কখন আপলোড হয়েছে সেই সময়
+            };
+
+            // ডাটাবেসে 'apps' কালেকশনে সেভ করা
+            db.collection("apps").add(appData)
+            .then(() => {
+                alert("App Successfully Uploaded to ModRocky!");
+                document.getElementById('uploadForm').reset(); // ফর্ম খালি করে দেওয়া
+            })
+            .catch((error) => {
+                alert("Error: " + error.message);
+            });
+        });
+    </script>
+</body>
+</html>

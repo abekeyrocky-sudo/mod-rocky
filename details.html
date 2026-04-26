@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Details - ModRocky</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Details Page Specific CSS */
+        .details-header { background: #009432; padding: 10px 20px; font-size: 12px; color: #fff; }
+        .app-title-area { text-align: center; padding: 20px; }
+        .app-title-area h1 { font-size: 22px; font-weight: 700; margin-bottom: 20px; line-height: 1.4; color: var(--text-color); }
+        .big-app-icon { width: 120px; height: 120px; border-radius: 25px; object-fit: cover; background: var(--card-bg); padding: 5px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        
+        .app-info-grid { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; gap: 10px; padding: 20px; font-size: 11px; color: var(--text-muted); }
+        .app-info-grid i { font-size: 18px; color: #2ed573; margin-bottom: 5px; }
+        .info-title { font-weight: bold; color: var(--text-color); margin-top: 5px; }
+
+        .popularity-bar { background: #2ed573; color: #000; text-align: center; padding: 10px; border-radius: 20px; margin: 0 20px; font-weight: bold; font-size: 14px; }
+        
+        .rating-social { text-align: center; padding: 20px; }
+        .stars { color: #f39c12; font-size: 16px; margin-bottom: 15px; }
+        .social-share i { font-size: 20px; margin: 0 5px; cursor: pointer; color: var(--text-color); }
+        .social-share .fa-telegram { color: #00a8ff; }
+        .social-share .fa-whatsapp { color: #2ed573; }
+
+        .download-action { padding: 0 20px 30px; text-align: center; }
+        .btn-download-big { background: #0097e6; color: #fff; width: 100%; padding: 15px; border-radius: 25px; border: none; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 5px 15px rgba(0, 151, 230, 0.4); transition: 0.3s; }
+        .btn-download-big:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Overlay & Menu -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar" id="sidebarMenu">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-xmark close-icon" id="closeSidebar"></i>
+        </div>
+        <p class="sidebar-label">SEARCH</p>
+        <div class="sidebar-search">
+            <input type="text" placeholder="I want to find...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div class="sidebar-categories">
+            <div class="side-cat-btn" style="background: #ffb142;"><i class="fa-solid fa-camera"></i> Photography</div>
+            <div class="side-cat-btn" style="background: #8c7ae6;"><i class="fa-solid fa-wand-magic-sparkles"></i> Style</div>
+            <div class="side-cat-btn" style="background: #2780e3;"><i class="fa-solid fa-video"></i> Video Editor</div>
+            <div class="side-cat-btn" style="background: #ff5252;"><i class="fa-solid fa-clapperboard"></i> Movie & Sports</div>
+            <div class="side-cat-btn" style="background: #ff0000;"><i class="fa-solid fa-star"></i> TOP 100</div>
+            <div class="side-cat-btn" style="background: #2ecc71;"><i class="fa-solid fa-square"></i> Post</div>
+        </div>
+        <div class="sidebar-links">
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">DMCA</a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <i class="fa-solid fa-bars menu-icon" id="openMenu" style="color: #2ed573;"></i>
+        <!-- লোগোতে ক্লিক করলে হোমপেজে যাবে -->
+        <a href="index.html" class="logo" style="text-decoration: none;">
+            <i class="fa-brands fa-android"></i> ModRocky
+        </a>
+        <i class="fa-solid fa-moon dark-mode-toggle" id="themeToggle"></i>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="details-header" id="breadcrumb">Home / Loading...</div>
+
+    <!-- App Main Details -->
+    <div class="app-title-area">
+        <h1 id="detailTitle">Loading App Name...</h1>
+        <img src="https://via.placeholder.com/120" id="detailIcon" class="big-app-icon" alt="Icon">
+    </div>
+
+    <!-- Information Grid -->
+    <div class="app-info-grid">
+        <div><i class="fa-solid fa-rotate-right"></i><div class="info-title">Updated</div><div>Today</div></div>
+        <div><i class="fa-solid fa-bolt"></i><div class="info-title">Version</div><div id="detailVersion">...</div></div>
+        <div><i class="fa-brands fa-android"></i><div class="info-title">Requirements</div><div>Android 6.0</div></div>
+        <div><i class="fa-solid fa-code"></i><div class="info-title">Developer</div><div>ModRocky</div></div>
+    </div>
+
+    <div class="popularity-bar">POPULARITY 99.86%</div>
+
+    <!-- Rating & Social Share -->
+    <div class="rating-social">
+        <div class="stars">
+            <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star-half-stroke"></i>
+            <span style="color: #ccc; font-size: 12px; margin-left: 5px;">4.5/5 (4985 votes)</span>
+        </div>
+        <div class="social-share">
+            <i class="fa-brands fa-telegram"></i>
+            <i class="fa-brands fa-facebook" style="color: #3b5998;"></i>
+            <i class="fa-brands fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <!-- Download Button -->
+    <div class="download-action">
+        <button class="btn-download-big" id="mainDownloadBtn">
+            <i class="fa-solid fa-download"></i> DOWNLOAD
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="back-to-top" onclick="window.scrollTo(0,0)"><i class="fa-solid fa-chevron-up"></i></div>
+        <p>ModRocky - © 2024 All rights reserved</p>
+        <p>Developer by ModRocky Team</p>
+        <div class="social-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-telegram"></i>
+        </div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    
+    <!-- Details Logic -->
+    <script src="details.js"></script>
+</body>
+</html>

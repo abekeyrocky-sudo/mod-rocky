@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+/* Light Theme Variables */
+:root {
+    --bg-color: #f4f7fa;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #888888;
+    --navbar-bg: #ffffff;
+    --footer-bg: #1e272e;
+}
+
+/* Dark Theme Variables */
+body.dark-mode {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #ffffff;
+    --text-muted: #aaaaaa;
+    --navbar-bg: #1a1a1a;
+    --footer-bg: #0f1417;
+}
+
+body { background-color: var(--bg-color); color: var(--text-color); transition: 0.3s; padding-bottom: 50px; }
+
+/* Navbar */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--navbar-bg); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.logo { font-size: 20px; font-weight: 700; color: #f39c12; display: flex; align-items: center; gap: 8px; }
+.menu-icon, .dark-mode-toggle { font-size: 22px; color: #2ed573; cursor: pointer; }
+
+/* Hero Section */
+.hero-section { text-align: center; padding: 30px 20px; }
+.hero-section h1 { font-size: 22px; color: #2ed573; margin-bottom: 20px; }
+.search-box { position: relative; max-width: 400px; margin: 0 auto; }
+.search-box input { width: 100%; padding: 12px 20px; border-radius: 30px; border: 2px solid #007bff; outline: none; background: var(--card-bg); color: var(--text-color); }
+.search-box button { position: absolute; right: 5px; top: 5px; background: #8e44ad; color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
+
+/* Categories */
+.categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 20px; max-width: 500px; margin: 0 auto; }
+.cat-btn { color: #fff; padding: 15px 10px; border-radius: 15px; text-align: center; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+.cat-photo { background: linear-gradient(45deg, #ff9f43, #ff6b6b); }
+.cat-style { background: linear-gradient(45deg, #9b59b6, #8e44ad); }
+.cat-video { background: linear-gradient(45deg, #2980b9, #007bff); }
+.cat-sports { background: linear-gradient(45deg, #ff4757, #ff6b81); }
+
+/* App Grid */
+.popular-apps { padding: 20px; max-width: 800px; margin: 0 auto; }
+.app-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+
+/* App Card */
+.app-card { background: var(--card-bg); border-radius: 15px; text-align: center; padding: 15px; position: relative; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-top: 20px; transition: 0.3s; }
+.app-card:hover { transform: translateY(-5px); }
+.card-bg { position: absolute; top: 0; left: 0; width: 100%; height: 50px; border-radius: 15px 15px 0 0; background: #007bff20; }
+.app-icon { width: 70px; height: 70px; object-fit: cover; border-radius: 15px; position: relative; z-index: 2; margin-top: -35px; background: var(--card-bg); padding: 3px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.badge { display: inline-block; background: var(--card-bg); color: #007bff; font-size: 10px; padding: 2px 8px; border-radius: 10px; border: 1px solid #007bff; margin: 8px 0; }
+.app-card h3 { font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-card p { font-size: 10px; color: #007bff; margin-bottom: 10px; text-transform: uppercase; }
+.card-footer { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); border-top: 1px solid #eee; padding-top: 8px; }
+body.dark-mode .card-footer { border-color: #333; }
+
+/* Footer */
+footer { background: var(--footer-bg); color: #fff; text-align: center; padding: 30px 20px; border-top-left-radius: 30px; border-top-right-radius: 30px; margin-top: 40px; }
+.back-to-top { color: #2ed573; font-size: 24px; cursor: pointer; margin-bottom: 10px; }
+footer p { font-size: 12px; color: #aaa; margin-bottom: 5px; }
+.social-icons { margin-top: 15px; font-size: 18px; color: #007bff; display: flex; justify-content: center; gap: 15px; }
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+.sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+/* Sidebar Main Container */
+.sidebar {
+    position: fixed;
+    top: 0; left: -100%; /* শুরুতে লুকিয়ে থাকবে */
+    width: 280px;
+    height: 100vh;
+    background: var(--card-bg);
+    z-index: 1000;
+    transition: left 0.3s ease;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+}
+.sidebar.active { left: 0; /* মেনু ওপেন হলে বামে আসবে */ }
+
+/* Sidebar Elements */
+.sidebar-header { text-align: right; margin-bottom: 10px; }
+.close-icon { font-size: 24px; color: #009432; cursor: pointer; background: #e0f8e9; padding: 5px 10px; border-radius: 50%; }
+body.dark-mode .close-icon { background: #111; color: #2ed573; }
+
+.sidebar-label { text-align: center; font-size: 10px; color: #7f8fa6; letter-spacing: 1px; margin-bottom: 10px; }
+
+.sidebar-search { position: relative; margin-bottom: 25px; }
+.sidebar-search input { width: 100%; padding: 12px 40px 12px 15px; border-radius: 20px; border: 1px solid #dcdde1; outline: none; background: transparent; color: var(--text-color); }
+.sidebar-search i { position: absolute; right: 15px; top: 14px; color: #0097e6; }
+
+.sidebar-categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 30px; }
+.side-cat-btn { color: #fff; padding: 20px 5px; border-radius: 15px; text-align: center; font-weight: 600; cursor: pointer; font-size: 11px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.2s; }
+.side-cat-btn:active { transform: scale(0.95); }
+.side-cat-btn i { font-size: 18px; }
+
+.sidebar-links { display: flex; flex-direction: column; gap: 10px; }
+.sidebar-links a { text-decoration: none; color: var(--text-color); font-size: 12px; padding: 12px; border: 1px solid #dcdde1; border-radius: 10px; text-align: center; transition: 0.2s; }
+body.dark-mode .sidebar-links a { border-color: #333; }
+.sidebar-links a:hover { background: #f1f2f6; }
+body.dark-mode .sidebar-links a:hover { background: #333; }
